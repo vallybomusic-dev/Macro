@@ -1,0 +1,31 @@
+# KLIPSA MACRO SKILL — сборка Windows EXE через GitHub Actions
+
+Этот проект автоматически собирает `KLIPSA_MACRO_SKILL.exe` на Windows-сервере GitHub Actions.
+На своём ПК Python устанавливать не нужно.
+
+## Как получить готовый EXE
+
+1. Создай аккаунт на https://github.com, если его ещё нет.
+2. Создай новый репозиторий (New repository), например `klipsa-macro-skill`.
+   Для простоты можно выбрать Public; не загружай сюда личные данные.
+3. Распакуй этот ZIP на компьютере.
+4. Открой созданный репозиторий на GitHub и нажми **Add file → Upload files**.
+5. Перетащи ВСЁ содержимое распакованной папки, включая скрытую папку `.github`.
+   Важно: в корне репозитория должны лежать `klipsa_macro_skill.py`, `requirements.txt`
+   и `.github/workflows/build-windows.yml`.
+6. Нажми **Commit changes**.
+7. Открой вкладку **Actions**. Дождись зелёной галочки у процесса
+   `Build KLIPSA MACRO SKILL for Windows`.
+8. Открой завершённый запуск, прокрути вниз до **Artifacts** и скачай
+   `KLIPSA_MACRO_SKILL-Windows-x64`.
+9. Распакуй скачанный ZIP — внутри будет `KLIPSA_MACRO_SKILL.exe`.
+
+## Повторная сборка
+Вкладка **Actions** → `Build KLIPSA MACRO SKILL for Windows` → **Run workflow**.
+
+## Примечания
+- GitHub Actions собирает EXE на Windows x64; это portable-файл, установка не требуется.
+- При первом запуске Windows SmartScreen может показать предупреждение для нового неподписанного приложения.
+- Windows может запросить разрешение на управление мышью и клавиатурой.
+- Если целевое приложение запущено с правами администратора, может потребоваться запуск макроса с такими же правами.
+- Не используйте автоматизацию для обхода античитов и защитных механизмов.
